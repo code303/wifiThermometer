@@ -129,3 +129,7 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+
+# WiFi credentials for the ESP8266 sketch
+esp8266/wifiThermometer/secrets.h

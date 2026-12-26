@@ -1,0 +1,7 @@
+.git
+node_modules
+esp8266
+scripts
+database/data/*
+!database/data/placeholder.txt
+dist

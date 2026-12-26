@@ -1,0 +1,57 @@
+.monitor {
+    --ink: #191919;
+    --ink-secondary: #666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    display: block;
+    max-width: 960px;
+    color: var(--ink);
+}
+.monitor section { margin-bottom: 0; }
+.current { text-align: center; margin-bottom: 1.5rem; }
+.current #temperature { font-size: 3rem; line-height: 1.2; }
+.current #humidity { font-size: 1.25rem; }
+.current #timestamp { color: var(--ink-secondary); }
+
+.range { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+.range .custom { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.range button, .range input {
+    font: inherit; font-size: 0.9rem; color: var(--ink); background: #fff;
+    border: 1px solid var(--axis); border-radius: 5px; padding: 0.35rem 0.7rem;
+}
+.range button { cursor: pointer; }
+.range button:hover { background: #efefef; }
+.range button[aria-pressed="true"] { border-color: #2e7d32; box-shadow: inset 0 0 0 1px #2e7d32; font-weight: bold; }
+
+.monitor .message { padding: 0.75rem 1rem; background: #fff; border: 1px solid var(--axis); border-radius: 5px; font-size: 1rem; }
+#charts.loading { opacity: 0.5; }
+.monitor .card { background: #fff; border: 1px solid var(--grid); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+.monitor .card h2 { color: var(--ink); font-size: 1.1rem; margin-bottom: 0; }
+.monitor .summary, .monitor .note { color: var(--ink-secondary); font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+.card[data-measure="temperature"], .key-temperature { --series: #f47230; }
+.card[data-measure="humidity"], .key-humidity { --series: #257de0; }
+.plot { position: relative; height: 240px; }
+.plot svg { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.plot svg:focus-visible { outline: 2px solid #2e7d32; outline-offset: 2px; }
+.plot text { font-size: 12px; fill: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.plot .grid { stroke: var(--grid); }
+.plot .axis { stroke: var(--axis); }
+.plot .band { fill: var(--series); opacity: 0.18; }
+.plot .line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plot .crosshair { stroke: var(--ink-secondary); }
+.plot .dot { fill: var(--series); stroke: #fff; stroke-width: 2; }
+
+.tooltip {
+    position: absolute; top: 0; pointer-events: none; white-space: nowrap; z-index: 1;
+    background: #fff; border: 1px solid var(--axis); border-radius: 5px; padding: 0.4rem 0.6rem;
+    font-size: 0.85rem; line-height: 1.5; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.tooltip .key { display: inline-block; width: 12px; height: 2px; margin-right: 6px; vertical-align: middle; background: var(--series); }
+.tooltip .detail { color: var(--ink-secondary); }
+
+.table-scroll { max-height: 320px; overflow: auto; margin-top: 0.5rem; }
+.monitor table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.monitor th, .monitor td { padding: 0.25rem 0.5rem; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+.monitor th:first-child, .monitor td:first-child { text-align: left; }
+.monitor th { position: sticky; top: 0; background: #fff; }
