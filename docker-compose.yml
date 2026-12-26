@@ -1,9 +1,14 @@
 services:
   server:
+    image: wifithermometer:latest
     build:
       context: .
       dockerfile: Dockerfile
-    command: node server.js
+    init: true # forwards SIGTERM, so the container stops immediately
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Berlin
+      LANG: de_DE.UTF-8
     ports:
       - "3003:3003"
     volumes:
