@@ -9,6 +9,7 @@ router.get('/', (req, res) => {
 
     res.render('monitor', {
         temperature: currentSample?.temperature,
+        humidity: currentSample?.humidity,
         timestamp: currentSample?.timestamp
     });
 });

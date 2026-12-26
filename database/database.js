@@ -17,6 +17,25 @@ const readAllSamples = () => {
     return samples;
 };
 
+// Reads only the daily files that can contain samples in [from, to] (epoch milliseconds)
+const readSamplesBetween = (from, to) => {
+    const firstFile = generateCsvFilename('', from);
+    const lastFile = generateCsvFilename('', to);
+    const samples = [];
+    readAllCsvFiles(CSV_PATH)
+        .filter(file => file >= firstFile && file <= lastFile)
+        .sort()
+        .forEach(file => {
+            for (const sample of readFromFile(file)) {
+                const time = Date.parse(sample.timestamp);
+                if (time >= from && time <= to) {
+                    samples.push(sample);
+                }
+            }
+        });
+    return samples;
+};
+
 const readAllCsvFiles = (path) => {
     return fs.readdirSync(path)
         .filter(filename => filename.startsWith('data_'))
@@ -79,4 +98,4 @@ const generateCsvFilename = (path, date) => {
   return path + `data_${isoDate}.csv`;
 }
 
-module.exports = { readSamplesOfLatestDay, readAllSamples, readSample, writeSample };
+module.exports = { readSamplesOfLatestDay, readAllSamples, readSamplesBetween, readSample, writeSample };
