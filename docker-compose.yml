@@ -6,3 +6,5 @@ services:
     command: node server.js
     ports:
       - "3003:3003"
+    volumes:
+      - ./database/data:/usr/src/app/database/data

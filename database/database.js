@@ -65,29 +65,13 @@ const writeSample = (sample) => {
 
 
 
+const CSV_HEADER = ['id', 'timestamp', 'temperature', 'humidity'].join(';');
+
+// Written synchronously, so the header always precedes the first sample of a new file
 const writeToFile = (content) => {
     const csvFile = generateCsvFilename(CSV_PATH, Date.now());
-    if (!fs.existsSync(csvFile)) {
-        writeCSVHeader(csvFile, ['id', 'timestamp', 'temperature', 'humidity']);
-    }
-    appendToFile(csvFile, content);
-};
-
-const writeCSVHeader = (filename, header) => {
-  const headerRow = header.join(';');
-  fs.writeFile(filename, headerRow, (err) => {
-    if (err) {
-      console.error('An error occurred while writing the file:', err);
-    }
-  });
-}
-
-const appendToFile = (file, content) => {
-    fs.appendFile(file, '\r\n' + content, err => {
-        if (err) {
-            console.error(err);
-        }
-    });
+    const prefix = fs.existsSync(csvFile) ? '' : CSV_HEADER;
+    fs.appendFileSync(csvFile, prefix + '\r\n' + content);
 };
 
 const generateCsvFilename = (path, date) => {

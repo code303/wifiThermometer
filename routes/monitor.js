@@ -5,11 +5,11 @@ const database = require('../database/database');
 router.get('/', (req, res) => {
     console.log('-> GET /monitor');
     const currentSample = getLatestSample();
-    console.log('<- ', currentSample.temperature + ' ' + currentSample.timestamp);
+    console.log('<- ', currentSample ? currentSample.temperature + ' ' + currentSample.timestamp : 'no samples');
 
     res.render('monitor', {
-        temperature: currentSample.temperature,
-        timestamp: currentSample.timestamp
+        temperature: currentSample?.temperature,
+        timestamp: currentSample?.timestamp
     });
 });
 

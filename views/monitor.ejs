@@ -15,10 +15,10 @@
     </header>
     <main>
         <section id="temperature">
-            <%= locals.temperature || '???' %> &deg;
+            <%= Number.isFinite(locals.temperature) ? locals.temperature : '???' %> &deg;
         </section>
         <section id="timestamp">
-            <%= new Date(locals.timestamp).toLocaleString() || '???' %>
+            <%= locals.timestamp ? new Date(locals.timestamp).toLocaleString() : '???' %>
         </section>
 </body>
 </html>
