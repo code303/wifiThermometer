@@ -2,14 +2,15 @@
 #include <ESP8266HTTPClient.h>
 #include <WiFiClient.h>
 #include "DHT.h"
+#include "secrets.h"
 #define DHT_TYPE DHT22
 
 const int DHT_PIN = 5;
-const char* ssid = "<SSID>";
-const char* password = "<PASSWORD>";
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 DHT dht(DHT_PIN, DHT_TYPE);
 
-String serverName = "http://<SERVER_HOST>:<PORT>/samples";
+String serverName = SERVER_URL;
 
 unsigned long lastTime = 0;
 // Set timer to 60 seconds (60000 ms)
