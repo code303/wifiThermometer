@@ -2,6 +2,7 @@ const express = require('express');
 bodyParser = require('body-parser');
 const sampleRouter = require('./routes/samples.js');
 const monitorRouter = require('./routes/monitor.js');
+const diagnosticsRouter = require('./routes/diagnostics.js');
 const app = express();
 const port = 3003;
 
@@ -13,6 +14,7 @@ app.set('view engine', 'ejs' );
 
 app.use('/samples', sampleRouter);
 app.use('/monitor', monitorRouter);
+app.use('/diagnostics', diagnosticsRouter);
 
 
 app.listen(port, () => {
